@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.15);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    gap:15px;
+}
+
+input[type=date]{
+    padding:10px;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.searchBtn{
+    background:#007bff;
+    color:white;
+}
+
+.refreshBtn{
+    background:#28a745;
+    color:white;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table,th,td{
+    border:1px solid #ccc;
+}
+
+th{
+    background:#f0f0f0;
+}
+
+th,td{
+    padding:10px;
+    text-align:center;
+}
+
+.summary{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.card{
+    background:#fafafa;
+    border:1px solid #ddd;
+    border-radius:8px;
+    padding:15px;
+    text-align:center;
+}
+
+.card h3{
+    margin:0;
+    font-size:15px;
+}
+
+.card p{
+    margin-top:10px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.viewBtn{
+    background:#17a2b8;
+    color:white;
+}
+
+.deleteBtn{
+    background:#dc3545;
+    color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Admin Dashboard</h2>
+
+<div class="top">
+
+<div>
+<input type="date" id="searchDate">
+<button class="searchBtn">Search</button>
+</div>
+
+<button class="refreshBtn">Refresh</button>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Date</th>
+<th>Staff</th>
+<th>C/F</th>
+<th>Received</th>
+<th>Expenses</th>
+<th>B/F</th>
+<th>Bill</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="expenseData">
+
+<tr>
+
+<td colspan="8">
+No Data Available
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+<div class="summary">
+
+<div class="card">
+<h3>Total C/F</h3>
+<p id="totalCF">0</p>
+</div>
+
+<div class="card">
+<h3>Total Received</h3>
+<p id="totalReceived">0</p>
+</div>
+
+<div class="card">
+<h3>Total Expenses</h3>
+<p id="totalExpense">0</p>
+</div>
+
+<div class="card">
+<h3>Total B/F</h3>
+<p id="totalBF">0</p>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

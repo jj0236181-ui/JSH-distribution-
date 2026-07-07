@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Expenses System</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align:center;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    box-sizing:border-box;
+}
+
+.row{
+    display:flex;
+    gap:15px;
+    margin-top:15px;
+}
+
+.col{
+    flex:1;
+}
+
+button{
+    border:none;
+    border-radius:5px;
+    padding:10px 15px;
+    cursor:pointer;
+}
+
+.add-btn{
+    width:100%;
+    margin-top:15px;
+    background:#007bff;
+    color:white;
+}
+
+.edit-btn{
+    background:#ffc107;
+}
+
+.delete-btn{
+    background:#dc3545;
+    color:white;
+}
+
+.save-btn{
+    width:100%;
+    background:#28a745;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    padding:15px;
+    margin-top:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table,th,td{
+    border:1px solid #ccc;
+}
+
+th,td{
+    padding:10px;
+    text-align:left;
+}
+
+.summary{
+    margin-top:20px;
+    border:1px solid #ccc;
+    padding:15px;
+    border-radius:8px;
+    background:#fafafa;
+}
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    margin:10px 0;
+    font-size:18px;
+    font-weight:bold;
+}
+
+#otherField{
+    display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Daily Expenses</h2> 
+
+<div style="text-align:right; margin-bottom:10px;">
+
+<span
+id="todayDate"
+style="
+font-size:12px;
+font-weight:600;
+color:black;
+font-family:Arial, sans-serif;
+">
+</span>
+
+</div>
+
+<label>Today C/F Amount</label>
+<input type="number" placeholder="Enter Amount" id="cfAmount" value="" oninput="updateBF()">
+
+<div class="row">
+
+<div class="col">
+<label>Expense Category</label>
+
+<select id="category" onchange="toggleOtherField()">
+<option>Store Management</option>
+<option>Vehicle Repair</option>
+<option>Vehicle Leasing</option>
+<option>Meals</option>
+<option>Salary</option>
+<option>Others</option>
+</select>
+
+</div>
+
+<div class="col">
+
+<label>Amount</label>
+<input type="number" id="amount" placeholder="Enter Amount">
+
+</div>
+
+</div>
+
+<div id="otherField">
+
+<label style="margin-top:15px;">
+Other Expense Name
+</label>
+
+<input
+type="text"
+id="otherName"
+placeholder="Enter Other Expense Name">
+
+</div>
+
+<div class="row">
+
+<div class="col">
+
+<label>Description</label>
+
+<input
+type="text"
+id="description"
+placeholder="Enter Description">
+
+</div>
+
+<div class="col">
+
+<label>Upload Bill</label>
+
+<input
+type="file"
+id="bill">
+
+</div>
+
+</div>
+
+<button
+class="add-btn"
+onclick="addExpense()">
+
+Add Expense
+
+</button>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Category</th>
+<th>Amount</th>
+<th>Description</th>
+<th>Bill</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="expenseTable">
+
+</tbody>
+
+</table>
+
+<div class="summary">
+
+<div class="summary-row">
+
+<span>Amount Received Today</span>
+
+<input
+type="number"
+id="receivedAmount"
+value="amount"
+style="width:200px;"
+oninput="updateBF()">
+
+</div>
+
+<div class="summary-row">
+
+<span>Total Expenses</span>
+
+<span>
+Rs.
+<span id="total">0</span>
+</span>
+
+</div>
+
+<div class="summary-row">
+
+<span>Total B/F</span>
+
+<span>
+Rs.
+<span id="bf">0</span>
+</span>
+
+</div>
+
+</div>
+
+<button
+class="save-btn"
+onclick="saveExpenses()">
+
+SAVE EXPENSES
+
+</button>
+
+</div>
+<script>
+
+let total = 0;
+
+function toggleOtherField(){
+
+    const category =
+    document.getElementById("category").value;
+
+    if(category === "Others"){
+        document.getElementById("otherField").style.display = "block";
+    }else{
+        document.getElementById("otherField").style.display = "none";
+    }
+
+}
+
+function addExpense(){
+
+    let category =
+    document.getElementById("category").value;
+
+    let amount =
+    Number(document.getElementById("amount").value);
+
+    let description =
+    document.getElementById("description").value;
+
+    let bill =
+    document.getElementById("bill").files[0];
+
+    if(amount <= 0){
+        alert("Please enter a valid amount");
+        return;
+    }
+
+    if(category === "Others"){
+
+        const otherName =
+        document.getElementById("otherName").value.trim();
+
+        if(otherName === ""){
+            alert("Enter Other Expense Name");
+            return;
+        }
+
+        category = otherName;
+    }
+
+    const table =
+    document.getElementById("expenseTable");
+
+    const row =
+    table.insertRow();
+
+    row.insertCell(0).innerHTML = category;
+
+    row.insertCell(1).innerHTML =
+    amount.toLocaleString();
+
+    row.insertCell(2).innerHTML =
+    description || "-";
+
+    row.insertCell(3).innerHTML =
+    bill ? bill.name : "-";
+
+    const actionCell =
+    row.insertCell(4);
+
+    actionCell.innerHTML =
+    `
+    <button
+    class="edit-btn"
+    onclick="editRow(this)">
+    Edit
+    </button>
+
+    <button
+    class="delete-btn"
+    onclick="deleteRow(this)">
+    Delete
+    </button>
+    `;
+
+    total += amount;
+
+    updateTotal();
+
+    document.getElementById("amount").value = "";
+    document.getElementById("description").value = "";
+    document.getElementById("bill").value = "";
+    document.getElementById("otherName").value = "";
+
+}
+
+function deleteRow(button){
+
+    const row =
+    button.parentNode.parentNode;
+
+    const amount =
+    Number(
+    row.cells[1]
+    .innerText
+    .replace(/,/g,"")
+    );
+
+    total -= amount;
+
+    row.remove();
+
+    updateTotal();
+
+}
+
+function editRow(button){
+
+    const row =
+    button.parentNode.parentNode;
+
+    const currentCategory =
+    row.cells[0].innerText;
+
+    const currentAmount =
+    row.cells[1]
+    .innerText
+    .replace(/,/g,"");
+
+    const currentDescription =
+    row.cells[2].innerText;
+
+    const newCategory =
+    prompt(
+    "Edit Category",
+    currentCategory
+    );
+
+    if(newCategory === null){
+        return;
+    }
+
+    const newAmount =
+    prompt(
+    "Edit Amount",
+    currentAmount
+    );
+
+    if(newAmount === null){
+        return;
+    }
+
+    const newDescription =
+    prompt(
+    "Edit Description",
+    currentDescription
+    );
+
+    if(newDescription === null){
+        return;
+    }
+
+    total -= Number(currentAmount);
+    total += Number(newAmount);
+
+    row.cells[0].innerHTML =
+    newCategory;
+
+    row.cells[1].innerHTML =
+    Number(newAmount)
+    .toLocaleString();
+
+    row.cells[2].innerHTML =
+    newDescription;
+
+    updateTotal();
+
+}
+
+function updateTotal(){
+
+    document.getElementById("total").innerText =
+    total.toLocaleString();
+
+    updateBF();
+
+}
+
+function updateBF(){
+
+    const cf =
+    Number(
+    document.getElementById("cfAmount").value
+    ) || 0;
+
+    const received =
+    Number(
+    document.getElementById("receivedAmount").value
+    ) || 0;
+
+    const bf =
+    (cf + received) - total;
+
+    document.getElementById("bf").innerText =
+    bf.toLocaleString();
+
+}
+
+function saveExpenses(){
+
+    const cf =
+    Number(
+    document.getElementById("cfAmount").value
+    ) || 0;
+
+    const received =
+    Number(
+    document.getElementById("receivedAmount").value
+    ) || 0;
+
+    const bf =
+    (cf + received) - total;
+
+    alert(
+    "Expenses Saved Successfully!\\n\\n" +
+    "C/F Amount : Rs. " + cf.toLocaleString() + "\\n" +
+    "Amount Received : Rs. " + received.toLocaleString() + "\\n" +
+    "Total Expenses : Rs. " + total.toLocaleString() + "\\n" +
+    "Total B/F : Rs. " + bf.toLocaleString()
+    );
+
+}
+
+updateBF();
+
+</script>
+
+</body>
+</html>
